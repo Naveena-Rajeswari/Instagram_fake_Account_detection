@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analyze Account</title>
+    <style>
+        body {
+            font-family: 'Segoe UI';
+            background: #f4f6f9;
+        }
+
+        .card {
+            width: 420px;
+            margin: 50px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #4facfe;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #007BFF;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Fake Account Detection In Instagram Account</h2>
+
+    <form action="/predict" method="POST">
+
+        <input type="number" name="followers" placeholder="Followers" required>
+        <input type="number" name="following" placeholder="Following" required>
+        <input type="number" name="posts" placeholder="Posts" required>
+        <input type="number" name="mutual_friends" placeholder="Mutual Friends" required>
+
+        <input type="text" name="join_date" placeholder="Join Date (April 2022)" required>
+
+        <select name="bio_type">
+            <option value="0">Normal Bio</option>
+            <option value="1">Creator Bio</option>
+            <option value="2">Earn Money</option>
+            <option value="3">Spam</option>
+            <option value="4">Betting</option>
+            <option value="5">Bot</option>
+            <option value="6">Empty</option>
+            
+        </select>
+
+        <!-- 🔥 External Link Dropdown -->
+        <select name="external_link" id="external_link" onchange="toggleLinkField()">
+            <option value="0">No External Link in Bio</option>
+            <option value="1">Has External Link in Bio</option>
+        </select>
+
+        <!-- 🔥 Hidden Link Input -->
+        <div id="linkSection" style="display:none;">
+            <input type="text" id="linkInput" name="link" placeholder="External Link In Bio Section">
+        </div>
+
+        <input type="text" name="bio" placeholder="Profile Bio Section">
+
+        <button type="submit">Analyze Now</button>
+
+    </form>
+</div>
+
+<!-- 🔥 JavaScript -->
+<script>
+function toggleLinkField() {
+    const select = document.getElementById("external_link");
+    const linkSection = document.getElementById("linkSection");
+    const linkInput = document.getElementById("linkInput");
+
+    if (select.value == "1") {
+        linkSection.style.display = "block";
+        linkInput.required = true;
+    } else {
+        linkSection.style.display = "none";
+        linkInput.required = false;
+        linkInput.value = "";
+    }
+}
+</script>
+
+</body>
+</html>

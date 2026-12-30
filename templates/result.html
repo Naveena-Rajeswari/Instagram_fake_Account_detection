@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <style>
+        body {
+            font-family: 'Segoe UI';
+            background: #eef2f3;
+        }
+
+        .card {
+            width: 450px;
+            margin: 80px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .prediction {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .fake {
+            color: red;
+        }
+
+        .real {
+            color: green;
+        }
+
+        .reasons {
+            text-align: left;
+            margin-top: 15px;
+        }
+
+        .btn {
+            margin-top: 20px;
+            display: inline-block;
+            padding: 10px 20px;
+            background: #4facfe;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #007BFF;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+
+    <h2>Analysis Result</h2>
+
+    <p><b>Account Age:</b> {{ age }} months</p>
+    <p><b>Fake Probability:</b> {{ probability }} %</p>
+    <p><b>Confidence:</b> {{ confidence }}</p>
+
+    <p class="prediction {{ 'fake' if 'Fake' in result else 'real' }}">
+        {{ result }}
+    </p>
+
+    <div class="reasons">
+        <b>Reasons:</b>
+        {% if reasons %}
+            {% for r in reasons %}
+                <p>- {{ r }}</p>
+            {% endfor %}
+        {% else %}
+            <p>- No strong suspicious signals</p>
+        {% endif %}
+    </div>
+
+    <a href="/predict_page" class="btn">Check Another</a>
+
+</div>
+
+</body>
+</html>
